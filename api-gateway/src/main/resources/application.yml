@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        # Ruta para Pacientes
+        - id: pacientes-service-route
+          uri: lb://PACIENTES-SERVICE
+          predicates:
+            - Path=/api/pacientes/**
+
+        # Ruta para Citas (puedes agregar esta también)
+        - id: citas-service-route
+          uri: lb://CITAS-SERVICE
+          predicates:
+            - Path=/api/citas/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

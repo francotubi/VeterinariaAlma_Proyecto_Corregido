@@ -1,0 +1,1 @@
+ALTER TABLE citas ADD COLUMN doctor_id BIGINT;
