@@ -1,9 +1,9 @@
 server:
-  port: 8761  # Este es el puerto estándar de Eureka
+  port: 8761
 
 eureka:
   client:
-    register-with-eureka: false # Como es el servidor, no necesita registrarse a sí mismo
-    fetch-registry: false       # No necesita buscar otros servicios
+    register-with-eureka: false
+    fetch-registry: false
   server:
     wait-time-in-ms-when-sync-empty: 0
